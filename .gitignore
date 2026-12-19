@@ -1,0 +1,14 @@
+# В git (и в интернет) попадает только сам сайт. tools/ (с неразмытыми скриншотами), исходники фото и черновые видео — никогда.
+/*
+!/index.html
+!/.nojekyll
+!/.gitignore
+!/css/
+!/js/
+!/img/
+!/video/
+/video/blob.*
+/img/**/*.jpg
+/img/**/*.jpeg
+/img/**/*.png
+/img/**/*.heic
