@@ -80,19 +80,14 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .ch b { display: block; font-weight: inherit }
 .ch b + b { position: absolute; left: 0; top: 0; transform: translateZ(calc(var(--k) * -.01em)); color: color-mix(in srgb, var(--acc) calc(100% - var(--k) * 11%), #060608) }
 .hero__title .line > span { display: inline-block }
-/* NFC-карта над именем: заполняет пустоту первого экрана. Размеры внутри в cqw — доли ширины карты */
-.hero__nfc { align-self: center; justify-self: center; position: relative; width: min(62vw, 340px, 38svh); aspect-ratio: 85.6 / 54; margin-block: 24px; perspective: 900px; container-type: inline-size }
-@media (min-width: 761px) { .hero__nfc { justify-self: end; margin-right: 70px } }
-.hero__nfc i { position: absolute; left: 5%; top: 50%; width: 90%; aspect-ratio: 1; margin-top: -45%; border: 1.5px solid var(--acc); border-radius: 50%; opacity: 0; animation: ring 3.2s ease-out infinite }
-.hero__nfc i + i { animation-delay: 1.6s }
-@keyframes ring { from { transform: scale(.5); opacity: .7 } to { transform: scale(1.25); opacity: 0 } }
-.nfc { position: absolute; inset: 0; display: grid; grid-template: auto 1fr auto / 1fr auto; padding: 7cqw; border-radius: 6cqw; border: 1px solid rgba(242, 239, 234, .16); background: linear-gradient(140deg, #202027, #0a0a0d 62%); box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .08); overflow: hidden; animation: nfc 8s ease-in-out infinite }
-.nfc::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .13) 50%, transparent 65%) 120% 0 / 250% 100% no-repeat; animation: sheen 8s ease-in-out infinite }
-@keyframes nfc { 0%, 100% { transform: rotateY(-24deg) rotateX(12deg) } 50% { transform: rotateY(24deg) rotateX(4deg) translateY(-6%) } }
-@keyframes sheen { 50% { background-position: -20% 0 } }
-.nfc b { font: 800 11cqw/1 var(--disp); letter-spacing: -.04em }
-.nfc svg { width: 13cqw; fill: none; stroke: var(--acc); stroke-width: 2.4; stroke-linecap: round }
-.nfc span { grid-column: 1 / -1; grid-row: 3; font: 500 4.6cqw/1 var(--mono); letter-spacing: .06em; color: var(--dim) }
+/* круг-печать над именем: заполняет пустоту первого экрана; текст в SVG по окружности, стрелка ведёт к услугам */
+.hero__ring { align-self: center; justify-self: center; position: relative; width: min(54vw, 230px, 24svh); aspect-ratio: 1; margin-block: 16px; display: grid; place-items: center }
+@media (min-width: 761px) { .hero__ring { justify-self: end; margin-right: 70px } }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; font: 500 15px var(--mono); fill: var(--fg); animation: spin 16s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.ring__go { width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--acc); display: grid; place-items: center; transition: transform .4s cubic-bezier(.2, .8, .2, 1) }
+.ring__go svg { width: 42%; fill: none; stroke: #000; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+@media (hover: hover) { .hero__ring:hover .ring__go { transform: scale(1.12) } }
 .hero__bottom { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-top: 28px; flex-wrap: wrap }
 .hero__lead { font-size: clamp(18px, 1.6vw, 26px); line-height: 1.35; max-width: 30ch }
 .hero__tags { display: flex; gap: 10px; flex-wrap: wrap }
@@ -222,7 +217,7 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .reveal { opacity: 0; transform: translateY(24px) }
 .no-js .reveal, .reduced .reveal { opacity: 1; transform: none }
 @media (prefers-reduced-motion: reduce) {
-  .night i, .hero__kicker::before, .hero__scroll span, .hero__nfc i, .nfc, .nfc::after { animation: none }
+  .night i, .hero__kicker::before, .hero__scroll span, .ring { animation: none }
   .reveal { opacity: 1; transform: none }
 }
 
@@ -243,7 +238,7 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 @media (min-width: 761px) { .fab { display: none } }
 
 /* лёгкий режим (js/perf.js): слабый телефон или «меньше движения»; data-video="tap" — ещё и медленная сеть */
-[data-perf="lite"] .grain, [data-perf="lite"] .nfc::after { display: none }
+[data-perf="lite"] .grain { display: none }
 [data-perf="lite"] .case__media::before { filter: none; inset: 0; background: radial-gradient(closest-side, var(--c), transparent) }
 [data-video="tap"] .reel { cursor: pointer }
 [data-video="tap"] .reel:not(.playing)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; pointer-events: none;
