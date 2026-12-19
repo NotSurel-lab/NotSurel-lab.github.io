@@ -167,20 +167,6 @@ rise('.social', '.socials');
 /* имя уезжает при прокрутке */
 gsap.to('.hero__title', { yPercent: 30, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-/* бегущая строка: скорость и направление от прокрутки */
-const track = $('.marquee__track');
-let mx = 0, dir = 1, marqueeSeen = true;
-new IntersectionObserver(([e]) => { marqueeSeen = e.isIntersecting; }).observe(track.parentElement); // за экраном не крутим: батарея
-gsap.ticker.add((_, dt) => {
-  if (!marqueeSeen) return;
-  const v = lenis ? lenis.velocity : 0;
-  if (v) dir = Math.sign(v);
-  mx -= (0.04 + Math.min(Math.abs(v) * 0.02, 0.6)) * dir * dt;
-  const w = track.scrollWidth / 2;
-  if (mx <= -w) mx += w; if (mx > 0) mx -= w;
-  track.style.transform = `translate3d(${mx}px,0,0)`;
-});
-
 /* экраны в макетах: листаются сами, пока видны */
 $$('.case[data-shots]').forEach(c => {
   const [lap, ph] = $$('.screen', c);

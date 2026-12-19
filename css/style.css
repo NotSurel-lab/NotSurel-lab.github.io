@@ -101,6 +101,9 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .marquee { position: relative; z-index: 2; overflow: hidden; border-block: 1px solid var(--line); padding: 22px 0; background: #0b0b0e; transform: rotate(-2deg) scale(1.05) }
 .marquee__track { display: flex; width: max-content; font: 700 clamp(28px, 4vw, 64px)/1 var(--disp); letter-spacing: -.03em; text-transform: uppercase; white-space: nowrap }
 .marquee__track span { padding-right: .3em }
+/* бегущая строка сама едет вправо с постоянной скоростью, прокрутка на неё не влияет (две копии текста → сдвиг на 50% бесшовный) */
+.marquee__track { animation: marquee 45s linear infinite }
+@keyframes marquee { from { transform: translateX(-50%) } to { transform: none } }
 
 /* услуги */
 .services__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; perspective: 1200px }
@@ -217,7 +220,7 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .reveal { opacity: 0; transform: translateY(24px) }
 .no-js .reveal, .reduced .reveal { opacity: 1; transform: none }
 @media (prefers-reduced-motion: reduce) {
-  .night i, .hero__kicker::before, .hero__scroll span, .ring { animation: none }
+  .night i, .hero__kicker::before, .hero__scroll span, .ring, .marquee__track { animation: none }
   .reveal { opacity: 1; transform: none }
 }
 
