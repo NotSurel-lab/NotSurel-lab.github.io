@@ -96,11 +96,12 @@ odo.forEach(i => { i.innerHTML = [...'01234567890'].join('<br>'); });
 const digit = p => Math.floor(count.v / p) % 10 + Math.max(0, (count.v % p) - (p - 1));
 const title = $('.hero__title'), nameEl = $('[data-i18n="hero.name"]', title), nameText = nameEl.textContent;
 gsap.set('.loader', { transformPerspective: 1400, transformOrigin: '50% 0%' });
-// объёмные буквы (6 × 9 слоёв в 3D) — только когда телефон тянет; в лёгком режиме имя просто проявляется
+// объёмные буквы: 9 слоёв в 3D; в лёгком режиме (iPhone в энергосбережении = 30 кадров) — 3 слоя; «меньше движения» — без полёта
 function playIntro() {
-const chs = perf.gfx ? [] : [...nameText].map(c => {
+const layers = perf.gfx ? [0, 2, 6] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+const chs = reduced ? [] : [...nameText].map(c => {
   const s = document.createElement('span'); s.className = 'ch';
-  for (let k = 0; k <= 8; k++) { const b = document.createElement('b'); b.textContent = c; b.style.setProperty('--k', k); s.append(b); }
+  layers.forEach(k => { const b = document.createElement('b'); b.textContent = c; b.style.setProperty('--k', k); s.append(b); });
   return s;
 });
 if (chs.length) { nameEl.replaceChildren(...chs); title.setAttribute('aria-label', nameText); }
@@ -158,7 +159,9 @@ const rise = (sel, trigger, y = 50) => gsap.from(sel, { y, opacity: 0, duration:
 rise('.services .card', '.services__grid', 80);
 rise('.steps li', '.steps');
 rise('.review', '.reviews__grid');
-rise('.reel', '.videos__row', 100);
+// в ленте-свайпере (телефон) ролики не сдвигаем по одному: их сдвиг вниз растягивал ленту и она ездила вверх-вниз
+mm.add('(min-width: 961px)', () => { rise('.reel', '.videos__row', 100); });
+mm.add('(max-width: 960px)', () => { rise('.videos__row', '.videos__row', 60); });
 rise('.social', '.socials');
 
 /* имя уезжает при прокрутке */

@@ -62,7 +62,7 @@ export const DICT = {
     'p4.h': 'Іске қосу', 'p4.p': 'Сайт желіде, карталар сізде, бейне лентада.',
     'r.label': '(06) Пікірлер', 'r.h': 'Жақында мұнда пікірлер болады', 'r.p': 'Мұнда сіздің пікіріңіз болады', 'r.s': '— жақында',
     'k.label': '(06) Байланыс', 'k.h': 'Керемет бірдеңе <em>жасайық па?</em>',
-    'k.wa': 'Жазу ↗', 'k.tg': 'Жазу ↗', 'k.ig': 'Жазылу ↗', 'k.nfc': 'NFC-карталар:',
+    'k.wa': 'Жазу ↗', 'k.tg': 'Жазу ↗', 'k.ig': 'Жазылу ↗', 'k.nfc': '(NFC-карталар)',
     'f.c': '© 2026 Даниил · Қостанай', 'f.top': 'Жоғары ↑',
   },
   en: {
@@ -120,7 +120,7 @@ export const DICT = {
     'p4.h': 'Launch', 'p4.p': 'The site is live, the cards are in your hands, the video is in your feed.',
     'r.label': '(06) Reviews', 'r.h': 'Reviews coming soon', 'r.p': 'Your review could be here', 'r.s': '— soon',
     'k.label': '(06) Contact', 'k.h': 'Ready to make something <em>great?</em>',
-    'k.wa': 'Message ↗', 'k.tg': 'Message ↗', 'k.ig': 'Follow ↗', 'k.nfc': 'NFC cards:',
+    'k.wa': 'Message ↗', 'k.tg': 'Message ↗', 'k.ig': 'Follow ↗', 'k.nfc': '(NFC cards)',
     'f.c': '© 2026 Daniil · Kostanay', 'f.top': 'Back to top ↑',
   },
 };

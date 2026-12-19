@@ -69,7 +69,7 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .split .w > span { display: inline-block }
 
 /* первый экран */
-.hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto auto; align-items: end; padding-top: 110px; padding-bottom: 40px; position: relative }
+.hero { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto auto; align-items: end; padding-top: 110px; padding-bottom: 40px; position: relative }
 .hero__kicker { color: var(--dim); align-self: start; display: flex; align-items: center; gap: 10px }
 .hero__kicker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 16px var(--acc); animation: pulse 2s infinite }
 @keyframes pulse { 50% { opacity: .3 } }
@@ -80,6 +80,19 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .ch b { display: block; font-weight: inherit }
 .ch b + b { position: absolute; left: 0; top: 0; transform: translateZ(calc(var(--k) * -.01em)); color: color-mix(in srgb, var(--acc) calc(100% - var(--k) * 11%), #060608) }
 .hero__title .line > span { display: inline-block }
+/* NFC-карта над именем: заполняет пустоту первого экрана. Размеры внутри в cqw — доли ширины карты */
+.hero__nfc { align-self: center; justify-self: center; position: relative; width: min(62vw, 340px, 38svh); aspect-ratio: 85.6 / 54; margin-block: 24px; perspective: 900px; container-type: inline-size }
+@media (min-width: 761px) { .hero__nfc { justify-self: end; margin-right: 70px } }
+.hero__nfc i { position: absolute; left: 5%; top: 50%; width: 90%; aspect-ratio: 1; margin-top: -45%; border: 1.5px solid var(--acc); border-radius: 50%; opacity: 0; animation: ring 3.2s ease-out infinite }
+.hero__nfc i + i { animation-delay: 1.6s }
+@keyframes ring { from { transform: scale(.5); opacity: .7 } to { transform: scale(1.25); opacity: 0 } }
+.nfc { position: absolute; inset: 0; display: grid; grid-template: auto 1fr auto / 1fr auto; padding: 7cqw; border-radius: 6cqw; border: 1px solid rgba(242, 239, 234, .16); background: linear-gradient(140deg, #202027, #0a0a0d 62%); box-shadow: 0 30px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .08); overflow: hidden; animation: nfc 8s ease-in-out infinite }
+.nfc::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .13) 50%, transparent 65%) 120% 0 / 250% 100% no-repeat; animation: sheen 8s ease-in-out infinite }
+@keyframes nfc { 0%, 100% { transform: rotateY(-24deg) rotateX(12deg) } 50% { transform: rotateY(24deg) rotateX(4deg) translateY(-6%) } }
+@keyframes sheen { 50% { background-position: -20% 0 } }
+.nfc b { font: 800 11cqw/1 var(--disp); letter-spacing: -.04em }
+.nfc svg { width: 13cqw; fill: none; stroke: var(--acc); stroke-width: 2.4; stroke-linecap: round }
+.nfc span { grid-column: 1 / -1; grid-row: 3; font: 500 4.6cqw/1 var(--mono); letter-spacing: .06em; color: var(--dim) }
 .hero__bottom { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-top: 28px; flex-wrap: wrap }
 .hero__lead { font-size: clamp(18px, 1.6vw, 26px); line-height: 1.35; max-width: 30ch }
 .hero__tags { display: flex; gap: 10px; flex-wrap: wrap }
@@ -156,7 +169,8 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .reel video { width: 100%; height: 100%; object-fit: cover }
 .reel figcaption { position: absolute; left: 12px; bottom: 12px; right: 12px; padding: 8px 12px; border-radius: 999px; background: rgba(6, 6, 8, .78); font-size: 11px }
 @media (hover: hover) { .reel:hover { transform: scale(1.04) rotate(-1deg) } }
-@media (max-width: 960px) { .videos__row { grid-template-columns: repeat(5, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad) } .reel { scroll-snap-align: center } .reel:nth-child(even) { margin-top: 0 } }
+/* телефон: лента листается только вбок; ролик не выше экрана; overflow-y: hidden — иначе лента ездит вверх-вниз */
+@media (max-width: 960px) { .videos__row { grid-template-columns: repeat(5, min(62vw, (100svh - 180px) * 9 / 16)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad) } .reel { scroll-snap-align: center; scroll-snap-stop: always } .reel:nth-child(even) { margin-top: 0 } }
 
 /* обо мне */
 .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(30px, 6vw, 100px); align-items: center }
@@ -189,7 +203,7 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 /* контакты */
 .contact { min-height: 100svh; display: grid; align-content: center; gap: 40px; position: relative }
 .contact__title { font-size: clamp(40px, 8.4vw, 160px); max-width: 12ch }
-.socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px } /* 4 карточки: 2 × 2 */
 @media (max-width: 760px) { .socials { grid-template-columns: minmax(0, 1fr) } }
 .social { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 18px; align-items: center; padding: 26px; border-radius: 24px; border: 1px solid var(--line); background: #0d0d10; overflow: hidden; isolation: isolate; transition: color .4s, border-color .4s, transform .5s cubic-bezier(.2, .8, .2, 1) }
 .social::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--acc); transform: translateY(101%); transition: transform .55s cubic-bezier(.7, 0, .2, 1) }
@@ -200,17 +214,15 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 .social__name { font: 700 clamp(20px, 1.8vw, 28px)/1.1 var(--disp); letter-spacing: -.03em }
 .social__handle { color: var(--dim); transition: color .4s; overflow-wrap: anywhere }
 @media (hover: hover) { .social:hover .social__handle { color: #000 } }
+.social__name small { display: block; font-size: .6em; opacity: .65 }
 .social__go { position: absolute; top: 22px; right: 22px; font-size: 11px }
-.contact__more { color: var(--dim) }
-.contact__more a { color: var(--fg); border-bottom: 1px solid var(--line) }
-@media (hover: hover) { .contact__more a:hover { color: var(--acc) } }
 .foot { display: flex; justify-content: space-between; padding: 28px var(--pad); border-top: 1px solid var(--line); color: var(--dim) }
 
 /* появление */
 .reveal { opacity: 0; transform: translateY(24px) }
 .no-js .reveal, .reduced .reveal { opacity: 1; transform: none }
 @media (prefers-reduced-motion: reduce) {
-  .night i, .hero__kicker::before, .hero__scroll span { animation: none }
+  .night i, .hero__kicker::before, .hero__scroll span, .hero__nfc i, .nfc, .nfc::after { animation: none }
   .reveal { opacity: 1; transform: none }
 }
 
@@ -231,7 +243,7 @@ h3 { font: 700 clamp(22px, 2vw, 32px)/1.1 var(--disp); letter-spacing: -.03em }
 @media (min-width: 761px) { .fab { display: none } }
 
 /* лёгкий режим (js/perf.js): слабый телефон или «меньше движения»; data-video="tap" — ещё и медленная сеть */
-[data-perf="lite"] .grain { display: none }
+[data-perf="lite"] .grain, [data-perf="lite"] .nfc::after { display: none }
 [data-perf="lite"] .case__media::before { filter: none; inset: 0; background: radial-gradient(closest-side, var(--c), transparent) }
 [data-video="tap"] .reel { cursor: pointer }
 [data-video="tap"] .reel:not(.playing)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; pointer-events: none;
