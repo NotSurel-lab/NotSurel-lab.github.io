@@ -49,7 +49,7 @@
     <div class="hero__bottom">
       <p class="hero__lead reveal" data-i18n="hero.lead">Делаю сайты с&nbsp;3D, приложения, Telegram-боты, уникальные NFC-карты и&nbsp;видео, после которых бренд <em>запоминают</em>.</p>
       <ul class="hero__tags mono reveal">
-        <li data-i18n="t.sites">Сайты</li><li data-i18n="t.apps">Приложения</li><li data-i18n="t.bots">Telegram-боты</li><li data-i18n="t.nfc">NFC-карты</li><li data-i18n="t.video">Видео</li>
+        <li><a href="#svc-sites" data-i18n="t.sites">Сайты</a></li><li><a href="#svc-apps" data-i18n="t.apps">Приложения</a></li><li><a href="#svc-bots" data-i18n="t.bots">Telegram-боты</a></li><li><a href="#svc-nfc" data-i18n="t.nfc">NFC-карты</a></li><li><a href="#svc-video" data-i18n="t.video">Видео</a></li>
       </ul>
     </div>
     <a class="hero__scroll mono" href="#services" data-i18n="hero.scroll">Листай <span>↓</span></a>
@@ -69,7 +69,7 @@
       <h2 class="split" data-i18n="s.h">Что я делаю</h2>
     </div>
     <div class="services__grid">
-      <article class="card tilt">
+      <article class="card tilt" id="svc-sites">
         <span class="card__num mono">01</span>
         <span class="card__price mono" data-i18n="s1.pr">от 90 000 ₸</span>
         <div class="card__icon" aria-hidden="true">
@@ -79,7 +79,7 @@
         <p data-i18n="s1.p">Сайты с 3D и анимацией, которые хочется листать. Лендинги, каталоги, меню, сайты-визитки. Быстрые, удобные на телефоне, на русском, казахском и английском.</p>
         <ul class="mono"><li data-i18n="s1.t1">3D-сцены</li><li data-i18n="s1.t2">Адаптив</li><li>RU / KZ / EN</li></ul>
       </article>
-      <article class="card tilt">
+      <article class="card tilt" id="svc-apps">
         <span class="card__num mono">02</span>
         <span class="card__price mono" data-i18n="s2.pr">от 250 000 ₸</span>
         <div class="card__icon" aria-hidden="true">
@@ -89,7 +89,7 @@
         <p data-i18n="s2.p">Приложения для вашего бизнеса: онлайн-запись, заказы, бонусы и личный кабинет клиента. Работают на телефоне и компьютере, ставятся на экран как обычное приложение.</p>
         <ul class="mono"><li data-i18n="s2.t1">Онлайн-запись</li><li data-i18n="s2.t2">Заказы</li><li data-i18n="s2.t3">Бонусы</li></ul>
       </article>
-      <article class="card tilt">
+      <article class="card tilt" id="svc-nfc">
         <span class="card__num mono">03</span>
         <span class="card__price mono" data-i18n="s3.pr">от 7 000 ₸ / карта</span>
         <div class="card__icon" aria-hidden="true">
@@ -99,7 +99,7 @@
         <p data-i18n="s3.p">Уникальный дизайн NFC-визиток. Одно касание к телефону, и у клиента ваши контакты, Instagram, отзывы или сайт. Делаю и дизайн карты, и страницу, которую она открывает.</p>
         <ul class="mono"><li data-i18n="s3.t1">Дизайн карты</li><li data-i18n="s3.t2">Страница</li><li data-i18n="s3.t3">Отзывы</li></ul>
       </article>
-      <article class="card tilt">
+      <article class="card tilt" id="svc-video">
         <span class="card__num mono">04</span>
         <span class="card__price mono" data-i18n="s4.pr">от 15 000 ₸ / ролик</span>
         <div class="card__icon" aria-hidden="true">
@@ -109,7 +109,7 @@
         <p data-i18n="s4.p">Рилсы и Shorts, которые смотрят до конца: 3D-сцены, маскот бренда, анимация, монтаж. Сценарий, озвучку и обложку беру на себя.</p>
         <ul class="mono"><li data-i18n="s4.t1">Рилсы</li><li>3D / Blender</li><li data-i18n="s4.t3">Маскот</li></ul>
       </article>
-      <article class="card tilt">
+      <article class="card tilt" id="svc-bots">
         <span class="card__num mono">05</span>
         <span class="card__price mono" data-i18n="s5.pr">от 50 000 ₸</span>
         <div class="card__icon" aria-hidden="true">
@@ -228,10 +228,25 @@
     </ol>
   </section>
 
-  <!-- 7. Отзывы: скрыты, пока нет отзывов (убрать hidden и вернуть контактам номер (07)) -->
+  <!-- 7. Частые вопросы -->
+  <section class="faq">
+    <div class="head">
+      <p class="mono reveal" data-i18n="q.label">(06) Вопросы</p>
+      <h2 class="split" data-i18n="q.h">Частые вопросы</h2>
+    </div>
+    <div class="faq__list">
+      <details class="reveal"><summary data-i18n="q1.q">Сколько это стоит?</summary><p data-i18n="q1.a">Цены на карточках услуг стартовые («от»). Точную стоимость называю после короткого разговора: она зависит от функций и сложности работы.</p></details>
+      <details class="reveal"><summary data-i18n="q2.q">Какие сроки?</summary><p data-i18n="q2.a">Сайт: 4–6 дней, в зависимости от функций и сложности. Приложение: 1–2 недели, тоже в зависимости от сложности. Telegram-бот: 1–2 дня. Ролик: 1–2 дня. NFC-визитка: 1–2 дня, зависит от вашего местонахождения и от того, нужен ли уникальный дизайн.</p></details>
+      <details class="reveal"><summary data-i18n="q3.q">Нужна ли предоплата?</summary><p data-i18n="q3.a">Да: 50% вперёд, 50% по готовности.</p></details>
+      <details class="reveal"><summary data-i18n="q4.q">Сколько правок входит в цену?</summary><p data-i18n="q4.a">2 круга правок входят в цену. Дальше — по договорённости.</p></details>
+      <details class="reveal"><summary data-i18n="q5.q">С чего начать?</summary><p data-i18n="q5.a">Напишите в Telegram или WhatsApp: расскажите о бизнесе и задаче, а я предложу идею, назову цену и срок.</p></details>
+    </div>
+  </section>
+
+  <!-- 8. Отзывы: скрыты, пока нет отзывов (убрать hidden; контактам тогда номер (08)) -->
   <section class="reviews" hidden>
     <div class="head">
-      <p class="mono reveal" data-i18n="r.label">(06) Отзывы</p>
+      <p class="mono reveal" data-i18n="r.label">(07) Отзывы</p>
       <h2 class="split" data-i18n="r.h">Скоро здесь будут отзывы</h2>
     </div>
     <div class="reviews__grid">
@@ -241,9 +256,9 @@
     </div>
   </section>
 
-  <!-- 8. Контакты -->
+  <!-- 9. Контакты -->
   <section class="contact" id="contact">
-    <p class="mono reveal" data-i18n="k.label">(06) Контакты</p>
+    <p class="mono reveal" data-i18n="k.label">(07) Контакты</p>
     <h2 class="contact__title split" data-i18n="k.h">Сделаем что-то <em>крутое?</em></h2>
     <div class="socials">
       <a class="social" href="https://wa.me/77088908159" target="_blank" rel="noopener">

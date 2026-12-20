@@ -73,7 +73,9 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const el = $(a.getAttribute('href')); if (!el) return;
   e.preventDefault();
   const top = el.id === 'top' ? 0 : el; // «Даниил» и «Наверх» — строго в 0, а не к краю блока
-  lenis ? lenis.scrollTo(top, { duration: 1.6, force: true }) : top === 0 ? scrollTo(0, 0) : el.scrollIntoView();
+  // отступ под шапку Lenis берёт из scroll-margin сам; вычесть сдвиг карточки, которая ещё не «поднялась» (rise)
+  const offset = top && -(+gsap.getProperty(el, 'y') || 0);
+  lenis ? lenis.scrollTo(top, { duration: 1.6, force: true, offset }) : top === 0 ? scrollTo(0, 0) : el.scrollIntoView();
 }));
 
 /* ролики играют только когда видны; при медленной сети или слабом телефоне — только по нажатию */
@@ -216,5 +218,8 @@ const fo = new IntersectionObserver(es => {
   fab.classList.toggle('on', seen.get(hero) === false && !seen.get($('#contact')));
 });
 fo.observe(hero); fo.observe($('#contact'));
+
+/* открытый ответ меняет высоту страницы: пересчитать точки появления блоков ниже */
+$$('.faq details').forEach(d => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
 
 ScrollTrigger.sort(); // пересчёт по refreshPriority: сначала закреплённая лента
