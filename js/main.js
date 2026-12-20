@@ -91,13 +91,12 @@ $$('.reel').forEach(r => {
   r.addEventListener('click', () => { if (!perf.net) return; if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
 });
 
-/* загрузка: счётчик-барабан → экран откидывается назад → имя собирается из объёмных букв */
+/* загрузка: счётчик-барабан → экран растворяется → имя собирается из объёмных букв */
 const count = { v: 0 }, odo = $$('.odo i');
 odo.forEach(i => { i.innerHTML = [...'01234567890'].join('<br>'); });
 // разряд p крутится, только когда младшие разряды проходят 9 → 0, как у механического счётчика
 const digit = p => Math.floor(count.v / p) % 10 + Math.max(0, (count.v % p) - (p - 1));
 const title = $('.hero__title'), nameEl = $('[data-i18n="hero.name"]', title), nameText = nameEl.textContent;
-gsap.set('.loader', { transformPerspective: 1400, transformOrigin: '50% 0%' });
 // объёмные буквы: 9 слоёв в 3D; в лёгком режиме (iPhone в энергосбережении = 30 кадров) — 3 слоя; «меньше движения» — без полёта
 function playIntro() {
 const layers = perf.gfx ? [0, 2, 6] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -110,12 +109,14 @@ if (chs.length) { nameEl.replaceChildren(...chs); title.setAttribute('aria-label
 // перспектива задаётся заранее: внутри .from() GSAP анимировал бы её саму и буквы искажались.
 gsap.set(chs, { transformPerspective: 700 });
 const intro = gsap.timeline({ paused: true })
-  .to('.loader', { rotationX: -90, duration: 0.9, ease: 'expo.in' })
-  .addLabel('letters', '-=.35')
+  // загрузка растворяется на месте (раньше откидывалась назад и казалось, что уезжает вверх)
+  .to('.loader > *', { scale: 1.06, opacity: 0, duration: 0.45, ease: 'power2.in' })
+  .to('.loader', { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 0.25)
+  .addLabel('gone').addLabel('letters', '-=.35')
   .from(chs, { z: -1600, rotationX: () => gsap.utils.random(-90, 90), rotationY: () => gsap.utils.random(-200, 200), duration: 1.5, stagger: 0.06, ease: 'power3.out' }, 'letters')
   .to('.hero .reveal', { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: 'power3.out' }, '-=1.1')
   .from('.nav', { y: -30, opacity: 0, duration: 0.8 }, '<')
-  .set('.loader', { display: 'none' }, 0.9)
+  .set('.loader', { display: 'none' }, 'gone')
   // слои больше не нужны: обратно обычный текст (если язык уже сменили, буквы уже заменены — не трогаем)
   .call(() => { if (chs[0]?.isConnected) { nameEl.textContent = nameText; title.removeAttribute('aria-label'); } });
 // проявление — на слоях, не на букве: opacity на .ch сплющила бы 3D, и тёмные слои легли бы поверх лица
